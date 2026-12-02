@@ -1,0 +1,80 @@
+# Help Menu Settings
+help-menu:
+  header: "<dark_gray><strikethrough>                    </strikethrough>"
+  title: "<gold><bold>NevoraWorld · Efectos de combate</bold></gold>"
+  footer: "<dark_gray><strikethrough>                    </strikethrough>"
+  commands:
+    toggle:
+      command: "/vs toggle [on|off]"
+      permission: "vitalstrike.toggle"
+      description: "Activa o desactiva tus indicadores de combate"
+    reload:
+      command: "/vs reload"
+      permission: "vitalstrike.reload"
+      description: "Recarga los ajustes de combate"
+    clear:
+      command: "/vs clear"
+      permission: "vitalstrike.clear"
+      description: "Borra los textos flotantes de combate"
+    stats:
+      command: "/vs stats [player]"
+      permission: "vitalstrike.stats"
+      description: "Consulta tus estadísticas de combate"
+    leaderboard:
+      command: "/vs top [damage|combo|average]"
+      permission: "vitalstrike.leaderboard"
+      description: "Consulta la clasificación de daño"
+    hologram:
+      command: "/vs holo [on|off]"
+      permission: "vitalstrike.hologram"
+      description: "Cambia los hologramas de combos cuando el sistema está activo"
+    permissions:
+      command: "/vs perm <add|remove|list> <player> [permission]"
+      permission: "vitalstrike.admin.permissions"
+      description: "Administra los permisos de grupos del plugin"
+    help:
+      command: "/vs help [section]"
+      description: "Muestra esta ayuda o abre una sección"
+    vitalawakening:
+      command: "/vs give [amount] [player]"
+      permission: "vitalstrike.give"
+      description: "Entrega objetos de Despertar Vital para revivir"
+    revive:
+      command: "/vs revive <player>"
+      permission: "vitalstrike.revive"
+      description: "Revive a un jugador derribado"
+    config:
+      command: "/vs config [apply <code>]"
+      permission: "vitalstrike.admin.config"
+      description: "Edita los ajustes en el navegador (administración)"
+    resourcepack:
+      command: "/vs pack"
+      permission: "vitalstrike.resourcepack"
+      description: "Carga el paquete visual opcional. Los sonidos de NevoraWorld ya vienen en Minecraft"
+  sections:
+    combos:
+      title: "<gold><bold>Combos</bold></gold>"
+      content:
+        1: "<yellow>En NevoraWorld, VitalStrike se usa para los efectos de combate."
+        2: "<yellow>El sistema de combos de VitalStrike está desactivado."
+        3: "<yellow>Los efectos de sonido se oyen cerca del objetivo alcanzado."
+    permissions:
+      title: "<gold><bold>Permisos</bold></gold>"
+      content:
+        1: "<yellow>vitalstrike.use - Uso básico del plugin"
+        2: "<yellow>vitalstrike.toggle - Activa o desactiva indicadores"
+        3: "<yellow>vitalstrike.reload - Recarga los ajustes"
+        4: "<yellow>vitalstrike.stats - Consulta estadísticas"
+        5: "<yellow>vitalstrike.leaderboard - Consulta la clasificación"
+        6: "<yellow>vitalstrike.hologram - Activa o desactiva hologramas"
+        7: "<yellow>vitalstrike.admin.permissions - Administra permisos"
+        8: "<yellow>vitalstrike.give - Entrega objetos de Despertar Vital"
+        9: "<yellow>vitalstrike.revive - Revive a un jugador derribado"
+        10: "<yellow>vitalstrike.group.\\<nombre> - Usa el formato de daño de un grupo"
+    knockdown:
+      title: "<gold><bold>Derribo y reanimación</bold></gold>"
+      content:
+        1: "<yellow>El derribo de VitalStrike está desactivado en NevoraWorld."
+        2: "<yellow>Los combates conservan las reglas de muerte del servidor."
+        3: "<yellow>Despertar Vital pertenece al sistema de reanimación del plugin."
+        4: "<yellow>La reanimación de VitalStrike está desactivada."

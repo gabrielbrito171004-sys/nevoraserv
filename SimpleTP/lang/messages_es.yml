@@ -1,0 +1,424 @@
+general:
+  usage: '<prefix> <red>Uso: <white><usage></white></red>'
+  player-only: <prefix> <red>Solo los jugadores pueden usar este comando.</red>
+  reload: <prefix> <green>Configuración recargada.</green>
+  reload-warnings: <prefix> <yellow>Se usaron valores predeterminados para <count> opciones inválidas:</yellow>
+  reload-warning-line: <dark_gray> - <gray><warning>
+  command-disabled: <prefix> <red>/<command> está desactivado en NevoraWorld.</red>
+  feature-disabled: <prefix> <red>Esta función está desactivada en NevoraWorld.</red>
+  on-cooldown: <prefix> <red>Espera <white><seconds>s</white> para volver a usar /<command>.</red>
+  invalid-name: <prefix> <red>El nombre '<white><name></white>' no es válido. Usa letras, números, _ o - (máximo <max> caracteres).</red>
+  database-error: <prefix> <red>No se pudo guardar. Avisa a un administrador.</red>
+  version: '<prefix> <gray>SimpleTP <white><version></white> · Almacenamiento: <white><database></white></gray>'
+  help:
+  - <aqua><bold>Viajes de Nevora</bold></aqua> <dark_gray>· Ayuda
+  - <gray>/home, /sethome, /delhome, /homes <dark_gray>· Tus hogares
+  - <gray>/tpa, /tpahere, /tpaccept, /tpdeny, /tpacancel <dark_gray>· Solicitudes de teletransporte
+  - <gray>/warp, /warps <dark_gray>· Destinos públicos
+  - <gray>/spawn, /back, /rtp <dark_gray>· Inicio, regreso y destino al azar
+  - <gray>/tpmenu <dark_gray>· Abre el menú, <gray>/tpsettings <dark_gray>· Ajustes
+  - <gray>/simpletp reload | version <dark_gray>· Administración
+admin:
+  teleported-to: <prefix> <green>Viajaste a <white><target></white>.</green>
+  teleported-to-you: <prefix> <green>Trajiste a <white><target></white> a tu ubicación.</green>
+  teleported-other: <prefix> <green><white><player></white> viajó a <white><target></white>.</green>
+  teleported-coords: <prefix> <green><white><player></white> viajó a <white><x>, <y>, <z></white>.</green>
+  player-not-found: <prefix> <red>No se encontró al jugador <white><name></white>.</red>
+  no-permission: <prefix> <red>No tienes permiso para hacer eso.</red>
+teleport:
+  countdown: <yellow>Viaje en <white><seconds></white>s… <gray>(quédate quieto)
+  warmup-start: <prefix> <gray>Viajarás en <white><seconds>s</white>. Quédate quieto.</gray>
+  complete: <prefix> <green>¡Llegaste a tu destino!</green>
+  cancelled: <prefix> <red>Viaje cancelado.</red>
+  cancelled-move: <prefix> <red>El viaje se canceló porque te moviste.</red>
+  cancelled-damage: <prefix> <red>El viaje se canceló porque recibiste daño.</red>
+  failed: <prefix> <red>El viaje falló. Inténtalo de nuevo.</red>
+  unsafe: <prefix> <red>El destino es peligroso (lava, vacío u obstáculo) y no hay un sitio seguro cerca.</red>
+  destination-missing: <prefix> <red>Ese destino no está disponible ahora.</red>
+  world-blocked-from: <prefix> <red>No puedes usar eso en <white><world></white>.</red>
+  world-blocked-to: <prefix> <red>Esa forma de viajar a <white><world></white> está bloqueada.</red>
+economy:
+  insufficient: <prefix> <red>Necesitas <white><cost></white> para viajar.</red>
+  charged: <prefix> <gray>El viaje costó <white><cost></white>.</gray>
+tpa:
+  request-sent: <prefix> <green>Solicitud enviada a <white><target></white>. Vence en <white><timeout>s</white>.</green>
+  request-received: <prefix> <yellow><sender></yellow> <gray>quiere viajar a tu ubicación.</gray> <green><click:run_command:'/tpaccept <sender>'><hover:show_text:'Haz clic para aceptar'>[Aceptar]</hover></click></green>
+    <red><click:run_command:'/tpdeny <sender>'><hover:show_text:'Haz clic para rechazar'>[Rechazar]</hover></click></red>
+  request-received-here: <prefix> <yellow><sender></yellow> <gray>quiere que viajes a su ubicación.</gray> <green><click:run_command:'/tpaccept <sender>'><hover:show_text:'Haz clic para
+    aceptar'>[Aceptar]</hover></click></green> <red><click:run_command:'/tpdeny <sender>'><hover:show_text:'Haz clic para rechazar'>[Rechazar]</hover></click></red>
+  request-accepted: <prefix> <green>Aceptaste la solicitud de <white><player></white>.</green>
+  request-accepted-notify: <prefix> <green><player></green> <gray>aceptó tu solicitud.</gray>
+  request-denied: <prefix> <red>Solicitud rechazada.</red>
+  request-denied-notify: <prefix> <red><player></red> <gray>rechazó tu solicitud.</gray>
+  request-expired: <prefix> <gray>Venció tu solicitud para <white><target></white>.</gray>
+  request-expired-target: <prefix> <gray>Venció la solicitud de <white><sender></white>.</gray>
+  request-cancelled: <prefix> <gray>Solicitud cancelada.</gray>
+  request-cancelled-target: <prefix> <gray><white><sender></white> canceló su solicitud.</gray>
+  teleported: <prefix> <green>¡Llegaste a tu destino!</green>
+  no-request: <prefix> <red>No tienes solicitudes recibidas.</red>
+  no-request-from: <prefix> <red>No tienes solicitudes de <white><player></white>.</red>
+  no-outgoing: <prefix> <red>No tienes solicitudes enviadas.</red>
+  already-sent: <prefix> <red>Ya tienes una solicitud activa. Usa /tpacancel primero.</red>
+  cannot-self: <prefix> <red>No puedes enviarte una solicitud.</red>
+  sender-offline: <prefix> <red>Ese jugador ya no está en línea.</red>
+  destination-offline: <prefix> <red>El otro jugador se desconectó. Viaje cancelado.</red>
+  toggle-off: <prefix> <red>Solicitudes <bold>desactivadas</bold>. Otros jugadores ya no podrán enviártelas.</red>
+  toggle-on: <prefix> <green>Solicitudes <bold>activadas</bold>. Otros jugadores podrán enviártelas.</green>
+  target-blocked: <prefix> <red><target> desactivó las solicitudes.</red>
+  auto-denied: <prefix> <red><target> rechaza solicitudes automáticamente.</red>
+  auto-denied-target: <prefix> <gray>Se rechazó automáticamente una solicitud de <white><sender></white>.</gray>
+  tpaall-sent: <prefix> <green>Invitaste a <white><count></white> jugador(es) a tu ubicación.</green>
+  tpaall-none: <prefix> <red>Nadie pudo recibir tu solicitud.</red>
+home:
+  set: <prefix> <green>Guardaste el hogar <white><name></white>.</green>
+  moved: <prefix> <green>Moviste el hogar <white><name></white> a tu ubicación.</green>
+  relocated: <prefix> <green>Moviste el hogar <white><name></white> a tu ubicación.</green>
+  deleted: <prefix> <red>Eliminaste el hogar <white><name></white>.</red>
+  renamed: <prefix> <green>Cambiaste el nombre de <white><name></white> a <white><new></white>.</green>
+  icon-changed: <prefix> <green>Cambiaste el ícono de <white><name></white>.</green>
+  teleporting: <prefix> <green>Viajando al hogar <white><name></white>…</green>
+  not-found: <prefix> <red>No se encontró el hogar <white><name></white>. Consulta tus hogares con /homes.</red>
+  already-exists: <prefix> <red>Ya existe un hogar llamado <white><name></white>. Puedes eliminarlo con /delhome.</red>
+  max-reached: <prefix> <red>Llegaste al límite de hogares (<white><max></white>). Elimina uno para guardar otro.</red>
+  list-header: <prefix> <gray>Tus hogares (<white><count>/<max></white>):</gray>
+  list-entry: '  <aqua><click:run_command:''/home <name>''><hover:show_text:''Haz clic para viajar''><name></hover></click></aqua> <dark_gray>-</dark_gray> <gray><world> <white><x>,
+    <y>, <z></white></gray>'
+  list-empty: <prefix> <gray>Aún no tienes hogares. Crea uno con <white>/sethome <name></white>.</gray>
+  world-not-found: <prefix> <red>El mundo de este hogar (<white><world></white>) ya no existe.</red>
+warp:
+  set: <prefix> <green>Destino <white><name></white> creado.</green>
+  moved: <prefix> <green>Moviste el destino <white><name></white> a tu ubicación.</green>
+  updated: <prefix> <green>Destino <white><name></white> actualizado.</green>
+  deleted: <prefix> <red>Destino <white><name></white> eliminado.</red>
+  teleporting: <prefix> <green>Viajando a <white><name></white>…</green>
+  not-found: <prefix> <red>No se encontró el destino <white><name></white>.</red>
+  world-not-found: <prefix> <red>El mundo del destino <white><name></white> (<white><world></white>) no está cargado.</red>
+  max-reached: <prefix> <red>El servidor alcanzó el límite de <white><max></white> destinos.</red>
+  unknown-category: '<prefix> <red>Categoría desconocida <white><category></white>. Disponibles: <white><categories></white></red>'
+  invalid-icon: <prefix> <red>'<white><value></white>' no es un objeto válido.</red>
+  list-header: <prefix> <gray>Destinos (<white><count></white>):</gray>
+  list-entry: '  <aqua><click:run_command:''/warp <name>''><hover:show_text:''Haz clic para viajar''><name></hover></click></aqua> <dark_gray>-</dark_gray> <gray><category></gray> <dark_gray><description></dark_gray>'
+  list-empty: <prefix> <gray>Aún no hay destinos públicos.</gray>
+spawn:
+  set: <prefix> <green>Punto de inicio fijado en <white><world> <x>, <y>, <z></white>.</green>
+  welcome: <prefix> <aqua>¡Bienvenido a NevoraWorld! Llegaste al punto de inicio.</aqua>
+  respawned: <prefix> <gray>Como no tenías cama ni ancla de reaparición, regresaste al punto de inicio.</gray>
+  teleporting: <prefix> <green>Viajando al punto de inicio…</green>
+  not-set: <prefix> <red>Aún no se ha fijado el punto de inicio.</red>
+back:
+  teleporting: <prefix> <green>Volviendo a tu ubicación anterior…</green>
+  teleporting-death: <prefix> <green>Volviendo al lugar donde moriste…</green>
+  no-location: <prefix> <red>No tienes una ubicación a la cual volver.</red>
+  no-death-permission: <prefix> <red>No puedes volver al lugar donde moriste.</red>
+rtp:
+  searching: <prefix> <gray>Buscando un sitio seguro en <white><world></white>…</gray>
+  success: <prefix> <green>Llegaste a <white><x>, <y>, <z></white>.</green>
+  failed: <prefix> <red>No se encontró un sitio seguro. Inténtalo de nuevo.</red>
+  world-disabled: <prefix> <red>El viaje al azar no está disponible en <white><world></white>.</red>
+settings:
+  status: '<prefix> <gray>Solicitudes: <white><tpa></white> | Rechazo automático: <white><autodeny></white> | Sonidos: <white><sounds></white></gray>'
+  changed: <prefix> <gray><white><setting></white> ahora está <white><state></white>.</gray>
+gui:
+  state-on: <green>ACTIVO
+  state-off: <red>INACTIVO
+  input-timeout: <prefix> <gray>Se agotó el tiempo para responder.</gray>
+  input-cancelled: <prefix> <gray>Cancelado.</gray>
+  prompt-home-name: <prefix> <yellow>Escribe en el chat el nombre del hogar. <gray>(<white><cancel></white> para cancelar, <seconds>s)
+  prompt-rename: <prefix> <yellow>Escribe el nuevo nombre para <white><name></white> en el chat. <gray>(<white><cancel></white> para cancelar)
+  prompt-warp-name: <prefix> <yellow>Escribe el nombre del destino en el chat. <gray>(<white><cancel></white> para cancelar)
+  prompt-description: <prefix> <yellow>Escribe la descripción de <white><name></white> (o <white>none</white>). <gray>(<white><cancel></white> para cancelar)
+  prompt-permission: <prefix> <yellow>Escribe el permiso para <white><name></white> (o <white>none</white>). <gray>(<white><cancel></white> para cancelar)
+  main:
+    title: <dark_aqua><bold>Viajes de Nevora
+    homes:
+      name: <aqua><bold>Hogares
+      lore:
+      - '<gray>Hogares guardados: <white><homes></white>.'
+      - ''
+      - <yellow>Clic para abrir
+    warps:
+      name: <light_purple><bold>Destinos públicos
+      lore:
+      - <gray>Lugares del servidor.
+      - ''
+      - <yellow>Clic para abrir
+    tpa:
+      name: <green><bold>Solicitudes de viaje
+      lore:
+      - <gray>Pide viajar a donde está otro jugador.
+      - '<gray>Solicitudes recibidas: <white><requests>'
+      - ''
+      - <yellow>Clic para abrir
+    settings:
+      name: <gold><bold>Ajustes
+      lore:
+      - <gray>Solicitudes, rechazo automático y sonidos.
+      - ''
+      - <yellow>Clic para abrir
+    spawn:
+      name: <aqua>Punto de inicio
+      lore:
+      - <yellow>Clic para viajar
+    rtp:
+      name: <green>Viaje al azar
+      lore:
+      - <gray>Explora un lugar nuevo.
+      - <yellow>Clic para viajar
+    back:
+      name: <gold>Volver
+      lore:
+      - <gray>Regresa a tu ubicación anterior.
+      - <yellow>Clic para viajar
+    close:
+      name: <red>Cerrar
+      lore: []
+  homes:
+    title: <dark_aqua>Tus hogares <dark_gray>(<page>/<pages>)
+    home:
+      name: <aqua><name>
+      lore:
+      - '<gray>Mundo: <white><world>'
+      - '<gray>Ubicación: <white><x>, <y>, <z>'
+      - ''
+      - <yellow>Clic izquierdo <gray>para viajar
+      - <yellow>Clic derecho <gray>para administrar
+    previous:
+      name: <yellow>Página anterior
+      lore: []
+    next:
+      name: <yellow>Página siguiente
+      lore: []
+    create:
+      name: <green>Guardar hogar aquí
+      lore:
+      - <gray>Guarda tu ubicación como un hogar.
+      - <gray>Escribe el nombre en el chat.
+    back:
+      name: <gray>Volver
+      lore: []
+    info:
+      name: <aqua>Tus hogares
+      lore:
+      - '<gray>Espacios usados: <white><count>/<max>'
+  home-manage:
+    title: '<dark_aqua>Hogar: <name>'
+    teleport:
+      name: <green>Viajar
+      lore:
+      - <gray><world> <white><x>, <y>, <z>
+    rename:
+      name: <yellow>Cambiar nombre
+      lore:
+      - <gray>Escribe el nombre nuevo en el chat.
+    icon:
+      name: <aqua>Cambiar ícono
+      lore:
+      - <gray>Elige un objeto para representar este hogar.
+    relocate:
+      name: <gold>Mover aquí
+      lore:
+      - <gray>Mueve este hogar al punto
+      - <gray>donde estás ahora.
+    delete:
+      name: <red>Eliminar
+      lore:
+      - <gray>Se te pedirá confirmar.
+    back:
+      name: <gray>Volver
+      lore: []
+  icon-select:
+    title: <dark_aqua>Elige un ícono <dark_gray>(<page>/<pages>)
+    icon:
+      name: <aqua><material>
+      lore:
+      - <yellow>Clic para elegir
+    hand-empty: <prefix> <red>Sostén primero un objeto en tu mano principal.</red>
+    previous:
+      name: <yellow>Página anterior
+      lore: []
+    next:
+      name: <yellow>Página siguiente
+      lore: []
+    hand:
+      name: <green>Usar objeto de la mano
+      lore:
+      - <gray>Usa el objeto que tienes en la mano.
+    back:
+      name: <gray>Volver
+      lore: []
+  confirm:
+    title: <dark_red>¿Confirmas?
+    delete-home: <red>¿Eliminar el hogar <white><name></white>?
+    delete-warp: <red>¿Eliminar el destino <white><name></white>?
+    info:
+      lore:
+      - <gray>La eliminación es permanente.
+    confirm:
+      name: <green><bold>Sí, eliminar
+      lore: []
+    cancel:
+      name: <red><bold>Cancelar
+      lore: []
+  warp-categories:
+    title: <dark_purple>Destinos públicos
+    category:
+      lore:
+      - ''
+      - '<gray>Destinos: <white><count>'
+      - <yellow>Clic para abrir
+    all:
+      name: <light_purple>Todos los destinos
+      lore:
+      - '<gray>Destinos: <white><count>'
+    back:
+      name: <gray>Volver
+      lore: []
+    close:
+      name: <red>Cerrar
+      lore: []
+  warps:
+    title: '<dark_purple>Destinos: <category> <dark_gray>(<page>/<pages>)'
+    all-categories: all
+    warp:
+      name: <light_purple><name>
+      lore:
+      - <gray><description>
+      - '<gray>Categoría: <white><category>'
+      - '<gray>Mundo: <white><world>'
+      - ''
+      - <yellow>Clic para viajar
+      admin-lore:
+      - <gold>Clic derecho para editar
+    previous:
+      name: <yellow>Página anterior
+      lore: []
+    next:
+      name: <yellow>Página siguiente
+      lore: []
+    create:
+      name: <green>Crear destino aquí
+      lore:
+      - <gray>Crea un destino en tu ubicación.
+    back:
+      name: <gray>Volver
+      lore: []
+  warp-edit:
+    title: '<dark_purple>Editar destino: <name>'
+    teleport:
+      name: <green>Viajar
+      lore:
+      - <gray><world> <white><x>, <y>, <z>
+    icon:
+      name: <aqua>Cambiar ícono
+      lore: []
+    category:
+      name: '<light_purple>Categoría: <white><category>'
+      lore:
+      - <yellow>Clic izquierdo <gray>para avanzar
+      - <yellow>Clic derecho <gray>para retroceder
+    description:
+      name: <yellow>Descripción
+      lore:
+      - <gray><description>
+      - ''
+      - <yellow>Clic para cambiar
+    permission:
+      name: '<gold>Permiso: <white><permission>'
+      lore:
+      - <gray>Los jugadores necesitan este permiso para ver o usar el destino.
+      - <yellow>Clic para cambiar
+    relocate:
+      name: <gold>Mover aquí
+      lore:
+      - <gray>Mueve el destino a tu ubicación.
+    delete:
+      name: <red>Eliminar
+      lore:
+      - <gray>Se te pedirá confirmar.
+    back:
+      name: <gray>Volver
+      lore: []
+  tpa:
+    title: <dark_green>Solicitudes de viaje <dark_gray>(<page>/<pages>)
+    status-open: <green>acepta solicitudes
+    status-closed: <red>rechaza solicitudes
+    player:
+      name: <green><player>
+      lore:
+      - '<gray>Estado: <status>'
+      - ''
+      lore-tpa:
+      - <yellow>Clic izquierdo <gray>para pedir viajar a su ubicación
+      lore-tpahere:
+      - <yellow>Clic derecho <gray>para invitarlo a tu ubicación
+    previous:
+      name: <yellow>Página anterior
+      lore: []
+    next:
+      name: <yellow>Página siguiente
+      lore: []
+    requests:
+      name: '<aqua>Solicitudes recibidas: <white><requests>'
+      lore:
+      - <yellow>Clic para ver
+    toggle:
+      name: '<gold>Recibir solicitudes: <state>'
+      lore:
+      - <yellow>Clic para activar o desactivar
+    back:
+      name: <gray>Volver
+      lore: []
+  tpa-requests:
+    title: <dark_green>Solicitudes recibidas
+    type-tpa: quiere viajar a tu ubicación
+    type-tpahere: quiere que viajes a su ubicación
+    request:
+      name: <green><player>
+      lore:
+      - <gray><type>
+      - <gray>Vence en <white><seconds>s
+      - ''
+      - <green>Clic izquierdo <gray>para aceptar
+      - <red>Clic derecho <gray>para rechazar
+    previous:
+      name: <yellow>Página anterior
+      lore: []
+    next:
+      name: <yellow>Página siguiente
+      lore: []
+    accept-all:
+      name: <green><bold>Aceptar todas
+      lore:
+      - <gray>Acepta a todos los que quieren venir
+      - <gray>y la invitación más reciente para que tú viajes.
+    deny-all:
+      name: <red><bold>Rechazar todas
+      lore: []
+    back:
+      name: <gray>Volver
+      lore: []
+  settings:
+    title: <gold>Ajustes de viaje
+    tpa-enabled:
+      name: '<green>Recibir solicitudes: <state>'
+      lore:
+      - <gray>Si lo desactivas, otros jugadores
+      - <gray>no podrán enviarte solicitudes.
+      - ''
+      - <yellow>Clic para activar o desactivar
+    auto-deny:
+      name: '<red>Rechazo automático: <state>'
+      lore:
+      - <gray>Rechaza las solicitudes automáticamente
+      - <gray>y avisa a quien las envió.
+      - ''
+      - <yellow>Clic para activar o desactivar
+    sounds:
+      name: '<aqua>Sonidos: <state>'
+      lore:
+      - <gray>Activa o desactiva los sonidos de viaje.
+      - ''
+      - <yellow>Clic para activar o desactivar
+    back:
+      name: <gray>Volver
+      lore: []

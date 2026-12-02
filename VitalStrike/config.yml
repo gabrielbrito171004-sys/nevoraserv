@@ -1,0 +1,546 @@
+# ===============================
+# VitalStrike Configuration File
+# Developed by Stawa
+# ===============================
+
+# Set to 'false' to completely disable VitalStrike features.
+enabled: true
+
+# Update Checker Settings.
+update-checker:
+  # Should the plugin check for updates on startup?
+  enabled: true
+
+# Settings for how damage indicators appear, animate, and behave.
+display:
+  # How long (in seconds) the damage indicator stays visible.
+  duration: 0.85
+
+  # Position offsets relative to the entity that took damage.
+  position:
+    # Vertical offset. Negative values move it down, positive values move it up.
+    y: -0.2
+
+    # Horizontal offset. Negative values move it left, positive values move it right.
+    x: -0.5
+
+    # Random position variation to prevent stacking.
+    # Set to -1 to disable random offset.
+    # Set to 0 or higher (e.g., 0.5) to enable random scattering.
+    random-offset: -1
+
+    # Direction the indicator moves during animation.
+    # Valid values: "down", "up", "left", "right"
+    direction: "down"
+
+  # Animation settings for the indicators.
+  animation:
+    # How long (in seconds) it takes for the text to fade in.
+    fade-in: 0.08
+
+    # How long (in seconds) it takes for the text to fade out.
+    fade-out: 0.18
+
+    # The speed at which the indicator floats (blocks per tick).
+    float-speed: 0.03
+
+    # Sideways sway of the indicator while it floats, in blocks. 0 disables it.
+    float-curve: 0.1
+
+  # Show green "+x" indicators when entities regain health (uses the "heal" format below).
+  show-heals: false
+
+  # Damage Merging System
+  # Merges multiple damage events into a single indicator if they happen quickly.
+  # This prevents spamming indicators when an entity takes rapid damage (e.g., lava, cactus).
+  merge:
+    # Enable or disable damage merging.
+    enabled: true
+
+    # Time window in milliseconds to merge damage events.
+    # Ventana corta para agrupar golpes seguidos.
+    window: 450
+
+# Select which format system to use for displaying damage.
+# Options: "simple-damage-formats" (uses the list below) or "group-damage-formats".
+damage-indicator: "simple-damage-formats"
+
+# ------------------------------------------------------------------------------
+# Simple Damage Formats
+# ------------------------------------------------------------------------------
+# Define the text format for different damage types.
+# You can use MiniMessage format (e.g., <red>, <gradient:red:blue>) or Legacy colors (&c).
+# The placeholder '%.1f' represents the damage amount.
+simple-damage-formats:
+  default: "<gradient:#FF6B6B:#FF8787>-%.1f ❤</gradient>"
+  critical: "<bold><gradient:#FF0000:#8B0000>-%.1f ⚡</gradient></bold>"
+  poison: "<gradient:#50C878:#228B22>-%.1f ☠</gradient>"
+  fire: "<gradient:#FFD700:#FF4500>-%.1f 🔥</gradient>"
+  magic: "<gradient:#9400D3:#800080>-%.1f ✨</gradient>"
+  fall: "<gradient:#A9A9A9:#696969>-%.1f 💨</gradient>"
+  drown: "<gradient:#1E90FF:#0000CD>-%.1f 💧</gradient>"
+  explosion: "<gradient:#FF4500:#8B0000>-%.1f 💥</gradient>"
+  heal: "<green>+%.1f ❤"
+  contact: "<green>-%.1f 🌵"
+  cramming: "<gray>-%.1f 📦"
+  dragon: "<dark_purple>-%.1f 🐉"
+  dryout: "<yellow>-%.1f 🌊"
+  sweep: "<red>-%.1f ⚔"
+  falling_block: "<gray>-%.1f 🧱"
+  wall: "<gray>-%.1f 💫"
+  freeze: "<aqua>-%.1f ❄"
+  hot_floor: "<gold>-%.1f 🔥"
+  lava: "<dark_red>-%.1f 🌋"
+  lightning: "<yellow>-%.1f ⚡"
+  projectile: "<gray>-%.1f 🏹"
+  sonic_boom: "<dark_aqua>-%.1f 📢"
+  starvation: "<gold>-%.1f 🍖"
+  suffocation: "<gray>-%.1f ⬛"
+  thorns: "<green>-%.1f 🌹"
+  void: "<dark_gray>-%.1f ⬇"
+  wither: "<dark_gray>-%.1f 💀"
+  border: "<red>-%.1f 🌐"
+
+# Define different damage formats based on player permissions.
+# This allows VIPs or specific ranks to have unique damage indicators.
+group-damage-formats:
+  # Default group for players without specific permissions.
+  default:
+    use-simple-formats: true
+    damage-formats:
+      default: "<gradient:#FF6B6B:#FF8787>-%.1f ❤</gradient>"
+      critical: "<bold><gradient:#FF0000:#8B0000>-%.1f ⚡</gradient></bold>"
+      poison: "<gradient:#50C878:#228B22>-%.1f ☠</gradient>"
+
+  # Example group: Water element style.
+  # Permission required: vitalstrike.group.water
+  water:
+    permission: "vitalstrike.group.water"
+    damage-formats:
+      default: "<gradient:#1E90FF:#00BFFF>-%.1f 💧</gradient>"
+      critical: "<bold><gradient:#0000FF:#000080>-%.1f 🌊</gradient></bold>"
+      poison: "<gradient:#4169E1:#1E90FF>-%.1f ⚓</gradient>"
+      fire: "<gradient:#1E90FF:#00BFFF>-%.1f 💨</gradient>"
+
+  # Example group: Fire element style.
+  # Permission required: vitalstrike.group.fire
+  fire:
+    permission: "vitalstrike.group.fire"
+    damage-formats:
+      default: "<gradient:#FF4500:#FF8C00>-%.1f 🔥</gradient>"
+      critical: "<bold><gradient:#FF0000:#8B0000>-%.1f ⚔</gradient></bold>"
+      poison: "<gradient:#FF6347:#FF4500>-%.1f ☄</gradient>"
+      fire: "<gradient:#FF4500:#FF8C00>-%.1f 🌋</gradient>"
+
+# Sounds played when specific damage types occur. Keys are lowercase damage causes,
+# plus "critical" for real critical hits. Use standard Minecraft sound names.
+damage-type-sounds-settings:
+  volume: 0.5
+  pitch: 1.0
+  # Players within this many blocks of the victim hear the sound.
+  radius: 10.0
+
+damage-type-sounds:
+  entity_attack: "entity.player.attack.knockback"
+  critical: "item.mace.smash_ground"
+  poison: ""
+  fire: ""
+  fire_tick: ""
+  kill: ""
+  magic: "block.amethyst_block.chime"
+  fall: ""
+  drowning: ""
+  block_explosion: ""
+  entity_explosion: ""
+  contact: ""
+  cramming: ""
+  dragon_breath: ""
+  dryout: ""
+  entity_sweep_attack: "entity.player.attack.sweep"
+  falling_block: ""
+  fly_into_wall: ""
+  freeze: ""
+  hot_floor: ""
+  lava: ""
+  lightning: ""
+  projectile: "item.trident.hit"
+  sonic_boom: ""
+  thorns: ""
+  void: ""
+  wither: ""
+  world_border: ""
+
+# Settings to control where the plugin is active and how it behaves in different worlds.
+# Cancelled damage (e.g. a WorldGuard no-PvP region) is ignored automatically.
+world-settings:
+  # Enable per-world settings.
+  enabled: true
+
+  # Worlds where VitalStrike does nothing at all (no indicators, combos or knockdown).
+  disabled-worlds:
+    - "example_world"
+    - "minigames_world"
+
+  # Dimension-specific settings. "enabled: false" switches VitalStrike off in that dimension.
+  # The multiplier scales all damage dealt by entities in that dimension.
+  dimensions:
+    overworld:
+      enabled: true
+      # 1.0 = 100% (Normal Damage)
+      damage-multiplier: 1.0
+    nether:
+      enabled: true
+      # 1.0 = daño normal.
+      damage-multiplier: 1.0
+    end:
+      enabled: true
+      # 1.0 = daño normal.
+      damage-multiplier: 1.0
+
+  # Settings for individual worlds by their name (the world folder's name). These win over the
+  # dimension settings above, so a world named "arena" can have its own multiplier. Add or
+  # remove worlds here, or in the web editor with /vs config. Example:
+  #   worlds:
+  #     arena:
+  #       enabled: true
+  #       damage-multiplier: 2.0
+  worlds: {}
+
+# Settings for the combo tracking and display system.
+combo:
+  # Enable the combo system.
+  enabled: false
+
+  # Time in seconds before the combo resets if no new hit occurs.
+  reset-time: 3
+
+  # Combo Decay Settings
+  # Instead of instantly resetting, combos can gradually lose points.
+  decay:
+    # Enable combo decay.
+    enabled: false
+
+    # Seconds of inactivity before decay starts.
+    time: 10
+
+    # How many points are lost per decay interval.
+    rate: 1
+
+    # Interval (in seconds) between decay ticks.
+    interval: 1
+
+    # Minimum combo points to retain (decay stops at this value).
+    minimum: 0
+
+  # Damage Multiplier Settings
+  # Increase damage output based on the current combo count.
+  multiplier:
+    # Enable damage multiplier based on combos.
+    enabled: false
+
+    # Base multiplier (starting point).
+    base: 1.0
+
+    # Damage increase per combo point (0.1 = +10%).
+    per-combo: 0.1
+
+    # Maximum damage multiplier cap (3.0 = 300%).
+    max: 3.0
+
+    # Specific multipliers for reaching certain ranks.
+    ranks:
+      D: 1.0
+      C: 1.2
+      B: 1.5
+      A: 1.8
+      S: 2.2
+      SS: 2.6
+      SSS: 3.0
+
+  # Visual Display Settings for Combos.
+  display:
+    # Format of the combo message displayed to the player.
+    # %d = combo count.
+    format: "<bold><gradient:#FF0000:#FFD700>✦ %dx COMBO ✦</gradient></bold>"
+
+    # Format for the multiplier display (if enabled).
+    multiplier-format: " <gray>(<gradient:#FFD700:#FFA500>%.1fx</gradient>)</gray>"
+
+    # Subtitle flashed when you reach a new rank. Placeholders: %rank%, %color%, %combo%.
+    # Leave empty ("") to disable.
+    rank-up: "%color%<bold>✦ RANGO %rank% ✦"
+
+    # Warning message when combo is about to decay.
+    decay-warning: "<italic><gray>(La racha disminuye en %.1f s)</gray></italic>"
+
+    # Rank Display Settings
+    rank:
+      # Enable rank display alongside combo.
+      enabled: true
+
+      # Format for the rank display. %s = rank name.
+      format: " <bold><gradient:#00FF00:#00FFFF>[%s]</gradient></bold>"
+
+      # Combo thresholds required to reach each rank.
+      thresholds:
+        D: 0
+        C: 5
+        B: 10
+        A: 15
+        S: 25
+        SS: 40
+        SSS: 60
+
+      # Color definitions for each rank.
+      colors:
+        D: "<gradient:#808080:#A0A0A0>"
+        C: "<gradient:#00FF00:#90EE90>"
+        B: "<gradient:#00FFFF:#87CEEB>"
+        A: "<gradient:#FFD700:#FFA500>"
+        S: "<gradient:#FF69B4:#FF1493>"
+        SS: "<gradient:#9400D3:#8A2BE2>"
+        SSS: "<gradient:#FF0000:#FF4500>"
+
+  # Effects: Sounds and Particles for Combos.
+  effects:
+    # Enable effects.
+    enabled: true
+
+    # Sound settings.
+    sound:
+      enabled: true
+      # Sound played when combo increases.
+      combo-up: "entity.experience_orb.pickup"
+      # Sound played when a rank milestone is reached.
+      combo-milestone: "entity.player.levelup"
+      volume: 1.0
+      pitch: 1.0
+
+    # Particle settings.
+    particles:
+      enabled: true
+      type: "CRIT"
+      count: 10
+
+  # Hologram: Floating text for high combos.
+  hologram:
+    # Enable hologram display for combos.
+    enabled: true
+
+    # Minimum combo required to spawn a hologram.
+    min-combo: 10
+
+    # Duration (in seconds) the hologram stays.
+    duration: 3.0
+
+    # Height offset above the player.
+    height: 2.0
+
+    # Text format for the hologram. Placeholders: %combo%, %rank%, %color% (the rank's colour).
+    format: "%color%<bold>✦ %combo% GOLPES SEGUIDOS ✦</bold><reset><newline><gray>Rango %color%<bold>%rank%"
+
+# Settings for the knockdown and revival mechanics.
+knockdown-system:
+  # Enable the knockdown system.
+  enabled: false
+
+  # How long (in seconds) a player stays in the downed state before dying.
+  down-duration: 30
+
+  # Amount of health a player has while downed.
+  downed-health: 20.0
+
+  # Revival Settings (being revived by others).
+  external-revive:
+    # Does the reviver need the 'Vital Awakening' item?
+    require-vital-awakening: false
+
+    # Maximum distance to revive a player.
+    range: 3.0
+
+    # Time (in seconds) it takes to revive someone.
+    duration: 5.0
+
+  # Settings for the 'Vital Awakening' item (self-revive or instant revive).
+  vital-awakening:
+    # Is the item instant use?
+    instant-use: false
+
+    # Time (in seconds) to use the item.
+    use-duration: 4.0
+
+    # Custom model data string on the Vital Awakening totem. The optional resource pack swaps
+    # in the serum model for totems carrying "vital_awakening"; players without the pack just
+    # see a normal totem. Leave empty ("") to never tag the item.
+    custom-model-data: "vital_awakening"
+
+  # Visual and Audio Effects for Knockdown/Revival.
+  effects:
+    # Chat messages for various states.
+    messages:
+      cannot-revive: "<red>Por ahora no puedes revivir a este jugador."
+      revive-failed: "<red>No se pudo revivir al jugador. Acércate más."
+      revive-complete: "<green>%player% te revivió."
+      reviver-complete: "<green>Reviviste a %player%."
+      self-revived: "<green>Usaste Despertar Vital para revivirte."
+      being-revived: "<yellow>%player% te está reviviendo..."
+      reviving-player: "<yellow>Reviviendo a %player%..."
+      downed: "<red>Quedaste derribado. Espera ayuda o morirás en %time% s."
+
+    # Boss Bar settings during revival.
+    boss-bar:
+      reviving:
+        color: "YELLOW"
+        style: "SOLID"
+        title: "<yellow>Reviviendo a %player%..."
+      being-revived:
+        color: "YELLOW"
+        style: "SOLID"
+        title: "<yellow>%player% te está reviviendo..."
+      self-reviving:
+        color: "YELLOW"
+        style: "SOLID"
+        title: "<yellow><bold>Usando Despertar Vital..."
+
+    # Potion effects applied to the downed player.
+    down:
+      slowness: 255
+      blindness: 1
+
+    # Effects displayed on the reviver.
+    reviver:
+      show_bossbar: true
+      particle_effect: "HEART"
+      sound_effect: "block.note_block.chime"
+
+# Health bar floating above a mob or player after it takes damage.
+health-bar:
+  enabled: false
+  # Seconds the bar stays after the last hit or heal.
+  duration: 4.0
+  # Blocks above the top of the entity's head.
+  height: 0.75
+  # Number of segments in the bar.
+  length: 10
+  # Placeholders: %bar%, %health%, %max%.
+  format: "%bar% <white>%health%<gray>/%max% <red>❤"
+
+# Floating "slain" marker, action bar and sound when you kill something.
+# Placeholders: %victim% (name), %xp% (XP gained), %level%, %bar% (progress to next level).
+kill-indicator:
+  enabled: false
+  format: "<bold><gradient:#FF0000:#8B0000>☠ DERROTADO</gradient></bold> <gray>%victim%</gray> <gold>+%xp% XP</gold>"
+  actionbar: "<gold>Nv. %level% %bar% <gray>| <red>☠ <white>%victim% <gold>+%xp% XP"
+  sound: "entity.player.levelup"
+
+# RPG levels. Kills grant XP based on the victim's max health; levels are saved in stats.yml.
+# XP needed to leave level L = base-xp * L ^ exponent.
+levels:
+  enabled: false
+  # XP per point of the victim's max health (a 20 HP zombie gives 20 XP).
+  xp-per-health: 1.0
+  base-xp: 100
+  exponent: 1.5
+  max-level: 100
+  level-up:
+    title: "<bold><gradient:#FFD700:#FFA500>¡SUBISTE DE NIVEL!</gradient></bold>"
+    subtitle: "<yellow>Llegaste al nivel <white>%level%"
+    sound: "ui.toast.challenge_complete"
+
+# Milestone rewards for lifetime damage dealt. Each tier is paid out once per player
+# (or once per lap if looping is on, see "loop" below).
+# Keep tiers in the same order if you edit them later: progress is stored as "tiers claimed".
+rewards:
+  # Enable the reward system.
+  enabled: false
+
+  # Define reward tiers based on total damage dealt.
+  tiers:
+    - damage: 50.0
+      xp: 10
+      items:
+        - material: "IRON_INGOT"
+          amount: 3
+    - damage: 100.0
+      xp: 50
+      items:
+        - material: "DIAMOND"
+          amount: 1
+        - material: "GOLDEN_APPLE"
+          amount: 1
+    - damage: 200.0
+      xp: 100
+      items:
+        - material: "NETHERITE_SCRAP"
+          amount: 1
+
+  # Loop the tiers. After the last tier the list starts over, and each lap needs more damage.
+  # Example with tiers at 50, 100 and 150 damage: tier 1 again at 200, tier 2 at 250,
+  # tier 3 at 300, then tier 1 at 350, and so on. Players who already claimed every tier
+  # carry on from the next lap.
+  loop:
+    # Repeat the tiers instead of stopping after the last one?
+    enabled: false
+
+    # Extra damage each lap needs. 0 uses the last tier's damage (150 in the example above).
+    cycle-damage: 0.0
+
+# Leaderboard Display Settings.
+leaderboard:
+  # Default leaderboard type (damage, combo, average).
+  default-type: "damage"
+
+  # Number of players to show on the leaderboard.
+  display-limit: 10
+
+  # Visual formatting for the leaderboard.
+  display:
+    header: "<dark_gray><strikethrough>                    </strikethrough>"
+    footer: "<dark_gray><strikethrough>                    </strikethrough>"
+    entry-format: "<yellow>#%d <white>%s: <gold>%s"
+    title-formats:
+      damage: "<gold><bold>Los %d jugadores con más daño total</bold></gold>"
+      combo: "<gold><bold>Las %d rachas más largas</bold></gold>"
+      average: "<gold><bold>Los %d jugadores con mayor daño promedio</bold></gold>"
+
+  # Number formatting for values.
+  number-format:
+    damage: "%.1f"
+    average: "%.1f"
+    combo: "%d"
+
+# Resource Pack Settings (Optional)
+resource-pack:
+  # Where the pack is downloaded from. Its SHA-1 is computed automatically.
+  url: "https://github.com/Stawa/VitalAwakening/raw/refs/heads/main/output/VitalAwakening_2.0.0-SNAPSHOT.zip"
+
+  # Automatically send the resource pack on join?
+  auto-send: false
+
+  # Hint message settings.
+  hint:
+    enabled: false
+    message: "<yellow>Usa <click:suggest_command:/vs pack>/vs pack</click> para cargar el paquete visual opcional."
+
+# Web Editor (/vs config)
+web-editor:
+  # Relay that carries your edits between the web page and the server (it runs on the
+  # VitalStrike website). Only the setting names, values and comments in this file are sent.
+  # Leave empty to disable /vs config.
+  api: "https://vitalstrike.vercel.app/api"
+
+  # The editor page that /vs config links to.
+  url: "https://vitalstrike.vercel.app/config-editor"
+
+# General Plugin Messages
+messages:
+  no-permission: "<red>No tienes permiso para usar este comando."
+  enabled-personal: "<green>Activaste tus indicadores de combate."
+  disabled-personal: "<red>Desactivaste tus indicadores de combate."
+  already-enabled: "<yellow>Tus indicadores de combate ya están activados."
+  already-disabled: "<yellow>Tus indicadores de combate ya están desactivados."
+  config-reloaded: "<green>Configuración de combate recargada."
+  hologram-enabled: "<green>Activaste los hologramas de combos."
+  hologram-disabled: "<red>Desactivaste los hologramas de combos."
+  # %damage% is the milestone that was reached.
+  reward-claimed: "<gold>Alcanzaste <yellow>%damage%</yellow> de daño acumulado. Recibiste tus recompensas."

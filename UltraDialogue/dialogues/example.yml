@@ -1,0 +1,119 @@
+name: '&b&lDemostración de diálogos'
+npcs: []
+portrait: npc | item:WRITABLE_BOOK
+sound: entity.villager.ambient 0.6 1.2
+columns: 1
+start:
+- if: '!flag:example_seen'
+  node: first_time
+- node: menu
+nodes:
+  first_time:
+    on-show:
+    - 'flag: example_seen'
+    text:
+    - ¡Hola, &e%player%&f! Es la primera vez que hablamos.
+    - La próxima vez te saludaré de otra manera.
+    next: menu
+  menu:
+    text: ¿En qué te puedo ayudar?
+    answers:
+    - text: '&a¿Qué puedes hacer?'
+      icon: story
+      tooltip: '&7Pasa el cursor para leer el detalle.'
+      goto: explanation
+    - text: '&eVolver al punto de inicio (/spawn)'
+      actions:
+      - 'command: spawn'
+    - text: '&6Solo VIP'
+      if:
+      - permission:group.vip || permission:ultradialogue.admin
+      actions:
+      - 'message: &6You are VIP!'
+      - 'sound: ENTITY_PLAYER_LEVELUP'
+    - text: '&dHablar con el mercader'
+      actions:
+      - 'dialogue: merchant'
+    - text: '&6Respuestas bloqueadas (1.1.2)'
+      goto: locks
+    - text: '&6Filas libres: 1-2-2-1 (1.1.2)'
+      goto: rows
+    - text: '&8Hasta luego.'
+      goto: end
+  locks:
+    title: '&6Los secretos de la demostración'
+    text: Algunas respuestas se abren a medida que nos hacemos amigos.
+    columns: 2
+    answers:
+    - text: '&aUna pregunta fácil'
+      icon: quest side
+      size: 2
+      goto: explanation
+    - text: '&aUn secreto'
+      icon: quest riddle
+      size: 2
+      if: affinity >= 10
+      locked: '&7Primero habla un poco más conmigo.'
+      goto: explanation
+    - text: '&aUn rumor'
+      icon: story
+      size: 2
+      goto: explanation
+    - text: '&7Cuéntamelo todo'
+      size: 4
+      goto: explanation
+    nav:
+    - back
+    - exit
+  rows:
+    title: '&6Diseño libre'
+    text: Un botón ancho, dos filas dobles y otro botón ancho.
+    layout:
+    - 1
+    - 2
+    - 2
+    - 1
+    answers:
+    - text: '&fMisión principal'
+      icon: quest main
+      goto: explanation
+    - text: '&fMisión secundaria'
+      icon: quest side
+      goto: explanation
+    - text: '&fMisión secundaria'
+      icon: quest side
+      goto: explanation
+    - text: '&fUn acertijo'
+      icon: quest riddle
+      if: affinity >= 10
+      locked: '&7Todavía no.'
+      goto: explanation
+    - text: '&fUna historia'
+      icon: story
+      goto: explanation
+    - text: '&730% de probabilidad de regalo'
+      icon: chance
+      goto: menu
+    nav:
+    - back
+    - text: '&eRecompensa'
+      icon: reward
+      actions:
+      - 'message: &eReward claimed!'
+      goto: rows
+    - exit
+  explanation:
+    speaker: '&7&oA distant voice'
+    text:
+    - 'Cada respuesta permite:'
+    - '&7• Ir a otra pantalla  • Abrir un menú'
+    - '&7• Ejecutar comandos  • Reproducir sonidos y mostrar títulos o mensajes'
+    - '&7• Recordar una decisión y cambiar lo que oirás la próxima vez'
+    answers:
+    - text: '&7« Atrás'
+      goto: menu
+    - text: '&cOlvida esta conversación'
+      actions:
+      - 'unflag: example_seen'
+      - 'actionbar: &7Flag removed.'
+      goto: end

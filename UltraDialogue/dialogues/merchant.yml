@@ -1,0 +1,36 @@
+name: '&2&lMercader errante'
+npcs:
+- merchant
+portrait: npc | item:EMERALD
+sound: entity.wandering_trader.ambient 0.7 1
+start:
+- if: '!flag:met_merchant'
+  node: intro
+- node: hello
+nodes:
+  intro:
+    on-show:
+    - 'flag: met_merchant'
+    text:
+    - ¡Psst! Acércate, viajero. ¿Buscas trabajo en el norte?
+    - El gremio publica contratos para quienes quieren ganarse sus provisiones.
+    next: hello
+  hello:
+    text: Abre &e/quests&f y revisa los contratos. Ahí verás los encargos de tu nivel.
+    answers:
+    - text: '&2Muéstrame el diario'
+      tooltip: '&7Abre el diario de misiones.'
+      actions:
+      - 'command: quests'
+    - text: '&7¿Qué me conviene llevar?'
+      goto: secret
+    - text: '&8Ahora no.'
+      goto: end
+  secret:
+    text: Lleva comida, antorchas y una cama. Si vas con alguien, &e/party&f les permite formar un grupo.
+    answers:
+    - text: '&2Muéstrame el diario'
+      actions:
+      - 'command: quests'
+    - text: '&8Hasta luego.'
+      goto: end

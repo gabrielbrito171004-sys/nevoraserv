@@ -1,0 +1,16 @@
+command /arzeuscanje <player>:
+    executable by: console
+    trigger:
+        set {_jugador} to arg-1
+
+        if {_jugador} has permission "nevora.inicio.canjeado":
+            send "&2[Arzeus] &fYa te entregué tu piedra de protección, viajero. Solo puedo otorgar una por persona." to {_jugador}
+            stop
+
+        if {_jugador} cannot hold 1 mossy cobblestone:
+            send "&2[Arzeus] &fHaz espacio en tu mochila y vuelve. Guardaré tu piedra hasta entonces." to {_jugador}
+            stop
+
+        execute console command "ps give inicio %name of {_jugador}% 1"
+        execute console command "lp user %name of {_jugador}% permission set nevora.inicio.canjeado true"
+        send "&2[Arzeus] &fTodo viajero merece un hogar. Toma esta piedra, es gratis. Colócala en el centro de un terreno libre y protegerá un área de &a9 × 9&f." to {_jugador}

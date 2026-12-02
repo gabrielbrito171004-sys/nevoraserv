@@ -1,0 +1,6 @@
+isEnabled: true
+pluginName: CraftEngine
+zips: true
+reloadCommand: ce reload all
+localPath: CraftEngine/generated/resource_pack.zip
+cluster: false

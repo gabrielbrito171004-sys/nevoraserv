@@ -1,0 +1,780 @@
+config-version: 2
+language: es
+per-player-language: false
+messages:
+  use-minimessage: true
+  prefix: <aqua><bold>Viajes de Nevora</bold></aqua> <dark_gray>»</dark_gray>
+database:
+  type: H2
+  table-prefix: simpletp_
+  h2:
+    file: homes
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    username: root
+    password: ''
+    use-ssl: false
+    properties: useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+  pool:
+    maximum-pool-size: 6
+    connection-timeout-ms: 10000
+features:
+  gui: true
+  warmup: true
+  cooldowns: true
+  back: true
+  rtp: true
+  economy: false
+  sounds: true
+  particles: true
+  tpa-timeout: true
+  safe-teleport: true
+  world-rules: true
+commands:
+  unregister-disabled: false
+  home:
+    enabled: true
+    permission: simpletp.home
+    aliases: []
+    cooldown: 0
+    warmup: -1
+    cost: 0.0
+  sethome:
+    enabled: true
+    permission: simpletp.home
+    aliases: []
+    cooldown: 0
+  delhome:
+    enabled: true
+    permission: simpletp.home
+    aliases: []
+    cooldown: 0
+  homes:
+    enabled: true
+    permission: simpletp.home
+    aliases: []
+    cooldown: 0
+  tpa:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 30
+    warmup: -1
+    cost: 0.0
+  tpahere:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 30
+    warmup: -1
+    cost: 0.0
+  tpaall:
+    enabled: true
+    permission: simpletp.tpaall
+    aliases: []
+    cooldown: 60
+    warmup: -1
+    cost: 0.0
+  tpaccept:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 0
+  tpdeny:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 0
+  tpacancel:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 0
+  tpatoggle:
+    enabled: true
+    permission: simpletp.tpa
+    aliases: []
+    cooldown: 0
+  warp:
+    enabled: true
+    permission: simpletp.warp
+    aliases: []
+    cooldown: 0
+    warmup: -1
+    cost: 0.0
+  warps:
+    enabled: true
+    permission: simpletp.warp
+    aliases: []
+    cooldown: 0
+  setwarp:
+    enabled: true
+    permission: simpletp.warp.admin
+    aliases: []
+    cooldown: 0
+  delwarp:
+    enabled: true
+    permission: simpletp.warp.admin
+    aliases: []
+    cooldown: 0
+  editwarp:
+    enabled: true
+    permission: simpletp.warp.admin
+    aliases: []
+    cooldown: 0
+  spawn:
+    enabled: true
+    permission: simpletp.spawn
+    aliases: []
+    cooldown: 0
+    warmup: -1
+    cost: 0.0
+  back:
+    enabled: true
+    permission: simpletp.back
+    aliases: []
+    cooldown: 0
+    warmup: -1
+    cost: 0.0
+  rtp:
+    enabled: true
+    permission: simpletp.rtp
+    aliases:
+    - wild
+    cooldown: 300
+    warmup: -1
+    cost: 0.0
+  tpmenu:
+    enabled: true
+    permission: simpletp.menu
+    aliases: []
+    cooldown: 0
+  tpsettings:
+    enabled: true
+    permission: simpletp.settings
+    aliases: []
+    cooldown: 0
+  tp:
+    enabled: true
+    permission: simpletp.admin
+    aliases: []
+    cooldown: 0
+  tp2m:
+    enabled: true
+    permission: simpletp.admin
+    aliases: []
+    cooldown: 0
+  setnewspawn:
+    enabled: true
+    permission: simpletp.setspawn
+    aliases: []
+    cooldown: 0
+  simpletp:
+    enabled: true
+    permission: ''
+    aliases:
+    - stp
+    cooldown: 0
+teleport:
+  warmup:
+    default-seconds: 3
+    cancel-on-move: true
+    cancel-on-damage: true
+    movement-threshold: 0.1
+    action-bar: true
+  safe:
+    search-radius: 4
+    apply-to:
+    - home
+    - warp
+    - spawn
+    - back
+    - tpa
+    - tpahere
+    - tpaall
+    unsafe-ground:
+    - LAVA
+    - MAGMA_BLOCK
+    - CACTUS
+    - FIRE
+    - SOUL_FIRE
+    - CAMPFIRE
+    - SOUL_CAMPFIRE
+    - POWDER_SNOW
+    - SWEET_BERRY_BUSH
+    - WITHER_ROSE
+    - POINTED_DRIPSTONE
+    unsafe-body:
+    - LAVA
+    - FIRE
+    - SOUL_FIRE
+    - POWDER_SNOW
+    - SWEET_BERRY_BUSH
+    - WITHER_ROSE
+    - COBWEB
+    - NETHER_PORTAL
+    - END_PORTAL
+tpa:
+  timeout-seconds: 60
+  allow-multiple-outgoing: false
+  max-incoming: 10
+  notify-target-on-auto-deny: false
+player-defaults:
+  tpa-enabled: true
+  auto-deny: false
+  sounds: true
+back:
+  save-death-location: true
+  record-causes:
+  - PLUGIN
+  - COMMAND
+  min-distance: 3
+  clear-on-quit: false
+rtp:
+  default-world: ''
+  max-attempts: 12
+  avoid-water: true
+  border-margin: 16
+  worlds:
+    world:
+      enabled: true
+      min-radius: 200
+      max-radius: 5000
+      center-x: 0
+      center-z: 0
+      use-world-border: true
+    world_nether:
+      enabled: false
+      min-radius: 100
+      max-radius: 1000
+      center-x: 0
+      center-z: 0
+      use-world-border: true
+    world_the_end:
+      enabled: false
+      min-radius: 200
+      max-radius: 2000
+      center-x: 0
+      center-z: 0
+      use-world-border: true
+limits:
+  homes:
+    default: 10
+    groups:
+      vip: 15
+      mvp: 30
+  warps:
+    max: 100
+  name-pattern: ^[\p{L}\p{N}_-]+$
+  name-max-length: 24
+homes:
+  default-name: home
+  overwrite-existing: true
+  default-icon: RED_BED
+warps:
+  default-icon: ENDER_PEARL
+  default-category: general
+  per-warp-permissions: false
+  categories:
+    general:
+      display-name: <aqua>Destinos principales
+      icon: COMPASS
+      slot: 11
+      description: <gray>Puntos de viaje del servidor
+    shops:
+      display-name: <gold>Comercio
+      icon: EMERALD
+      slot: 13
+      description: <gray>Lugares para comerciar
+    events:
+      display-name: <light_purple>Eventos
+      icon: FIREWORK_ROCKET
+      slot: 15
+      description: <gray>Arenas y eventos
+spawn:
+  teleport-on-first-join: true
+  first-join-delay-ticks: 20
+  respawn-at-spawn: true
+  fallback-to-world-spawn: true
+economy:
+  use-vault-format: true
+  format: '%.2f'
+  refund-on-fail: true
+world-rules:
+  worlds:
+    world_nether:
+      block-from:
+      - sethome
+      block-to:
+      - home
+    example_event_world:
+      block-from:
+      - '*'
+      block-to:
+      - '*'
+sounds:
+  teleport-warmup:
+    sound: BLOCK_NOTE_BLOCK_PLING
+    volume: 0.6
+    pitch: 1.2
+  teleport-success:
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 1.0
+    pitch: 1.0
+  teleport-cancelled:
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 1.0
+    pitch: 0.6
+  request-received:
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 1.0
+    pitch: 1.0
+  request-sent:
+    sound: UI_BUTTON_CLICK
+    volume: 0.6
+    pitch: 1.4
+  request-accepted:
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.7
+    pitch: 1.6
+  request-denied:
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 1.0
+    pitch: 0.8
+  home-set:
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    volume: 1.0
+    pitch: 1.0
+  home-deleted:
+    sound: BLOCK_GLASS_BREAK
+    volume: 0.7
+    pitch: 1.0
+  warp-set:
+    sound: BLOCK_BEACON_ACTIVATE
+    volume: 0.7
+    pitch: 1.4
+  error:
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.0
+  gui-click:
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  gui-open:
+    sound: BLOCK_CHEST_OPEN
+    volume: 0.4
+    pitch: 1.4
+particles:
+  teleport-warmup:
+    particle: PORTAL
+    count: 20
+    offset-x: 0.4
+    offset-y: 0.8
+    offset-z: 0.4
+    speed: 0.3
+  teleport-departure:
+    particle: PORTAL
+    count: 40
+    offset-x: 0.5
+    offset-y: 1.0
+    offset-z: 0.5
+    speed: 0.1
+  teleport-arrival:
+    particle: REVERSE_PORTAL
+    count: 40
+    offset-x: 0.5
+    offset-y: 1.0
+    offset-z: 0.5
+    speed: 0.05
+  request-received:
+    particle: none
+    count: 10
+    offset-x: 0.3
+    offset-y: 0.5
+    offset-z: 0.3
+    speed: 0.0
+  error:
+    particle: none
+    count: 10
+    offset-x: 0.3
+    offset-y: 0.5
+    offset-z: 0.3
+    speed: 0.0
+gui:
+  click-cooldown-ms: 150
+  open-on-list-commands: true
+  open-tpa-menu-without-args: true
+  chat-input-timeout: 30
+  chat-input-cancel-word: cancel
+  sort: NAME
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    custom-model-data: 0
+  main:
+    size: 27
+    buttons:
+      homes:
+        enabled: true
+        slot: 10
+        material: RED_BED
+        custom-model-data: 0
+      warps:
+        enabled: true
+        slot: 12
+        material: ENDER_PEARL
+        custom-model-data: 0
+      tpa:
+        enabled: true
+        slot: 14
+        material: PLAYER_HEAD
+        custom-model-data: 0
+      settings:
+        enabled: true
+        slot: 16
+        material: COMPARATOR
+        custom-model-data: 0
+      spawn:
+        enabled: true
+        slot: 20
+        material: BEACON
+        custom-model-data: 0
+      rtp:
+        enabled: true
+        slot: 22
+        material: GRASS_BLOCK
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 24
+        material: CLOCK
+        custom-model-data: 0
+      close:
+        enabled: true
+        slot: 26
+        material: BARRIER
+        custom-model-data: 0
+  homes:
+    size: 54
+    content-slots: 0-44
+    home-item:
+      custom-model-data: 0
+    buttons:
+      previous:
+        enabled: true
+        slot: 45
+        material: ARROW
+        custom-model-data: 0
+      create:
+        enabled: true
+        slot: 47
+        material: LIME_DYE
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 49
+        material: OAK_DOOR
+        custom-model-data: 0
+      info:
+        enabled: true
+        slot: 51
+        material: BOOK
+        custom-model-data: 0
+      next:
+        enabled: true
+        slot: 53
+        material: ARROW
+        custom-model-data: 0
+  home-manage:
+    size: 27
+    buttons:
+      teleport:
+        enabled: true
+        slot: 10
+        material: ENDER_PEARL
+        custom-model-data: 0
+      rename:
+        enabled: true
+        slot: 11
+        material: NAME_TAG
+        custom-model-data: 0
+      icon:
+        enabled: true
+        slot: 12
+        material: PAINTING
+        custom-model-data: 0
+      relocate:
+        enabled: true
+        slot: 14
+        material: COMPASS
+        custom-model-data: 0
+      delete:
+        enabled: true
+        slot: 16
+        material: LAVA_BUCKET
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 22
+        material: OAK_DOOR
+        custom-model-data: 0
+  icon-select:
+    size: 54
+    content-slots: 0-44
+    buttons:
+      previous:
+        enabled: true
+        slot: 45
+        material: ARROW
+        custom-model-data: 0
+      hand:
+        enabled: true
+        slot: 47
+        material: ITEM_FRAME
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 49
+        material: OAK_DOOR
+        custom-model-data: 0
+      next:
+        enabled: true
+        slot: 53
+        material: ARROW
+        custom-model-data: 0
+    icons:
+    - RED_BED
+    - WHITE_BED
+    - CHEST
+    - CRAFTING_TABLE
+    - FURNACE
+    - ENCHANTING_TABLE
+    - ANVIL
+    - BEACON
+    - DIAMOND
+    - EMERALD
+    - GOLD_INGOT
+    - IRON_PICKAXE
+    - DIAMOND_SWORD
+    - BOW
+    - FISHING_ROD
+    - WHEAT
+    - OAK_SAPLING
+    - GRASS_BLOCK
+    - STONE
+    - SAND
+    - SNOWBALL
+    - NETHERRACK
+    - END_STONE
+    - ENDER_PEARL
+    - COMPASS
+    - CLOCK
+    - MAP
+    - BOOK
+    - TOTEM_OF_UNDYING
+    - NETHER_STAR
+    - CAKE
+    - CAMPFIRE
+    - LANTERN
+    - BELL
+    - ELYTRA
+    - MINECART
+    - OAK_BOAT
+    - HONEYCOMB
+    - AMETHYST_SHARD
+    - HEART_OF_THE_SEA
+    - TRIDENT
+    - SPYGLASS
+  confirm:
+    size: 27
+    buttons:
+      confirm:
+        enabled: true
+        slot: 11
+        material: LIME_CONCRETE
+        custom-model-data: 0
+      info:
+        enabled: true
+        slot: 13
+        material: PAPER
+        custom-model-data: 0
+      cancel:
+        enabled: true
+        slot: 15
+        material: RED_CONCRETE
+        custom-model-data: 0
+  warp-categories:
+    size: 27
+    buttons:
+      all:
+        enabled: true
+        slot: 22
+        material: BOOKSHELF
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 18
+        material: OAK_DOOR
+        custom-model-data: 0
+      close:
+        enabled: true
+        slot: 26
+        material: BARRIER
+        custom-model-data: 0
+  warps:
+    size: 54
+    content-slots: 0-44
+    use-categories: true
+    warp-item:
+      custom-model-data: 0
+    buttons:
+      previous:
+        enabled: true
+        slot: 45
+        material: ARROW
+        custom-model-data: 0
+      create:
+        enabled: true
+        slot: 47
+        material: LIME_DYE
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 49
+        material: OAK_DOOR
+        custom-model-data: 0
+      next:
+        enabled: true
+        slot: 53
+        material: ARROW
+        custom-model-data: 0
+  warp-edit:
+    size: 27
+    buttons:
+      teleport:
+        enabled: true
+        slot: 9
+        material: ENDER_PEARL
+        custom-model-data: 0
+      icon:
+        enabled: true
+        slot: 10
+        material: PAINTING
+        custom-model-data: 0
+      category:
+        enabled: true
+        slot: 11
+        material: BOOKSHELF
+        custom-model-data: 0
+      description:
+        enabled: true
+        slot: 12
+        material: WRITABLE_BOOK
+        custom-model-data: 0
+      permission:
+        enabled: true
+        slot: 14
+        material: TRIPWIRE_HOOK
+        custom-model-data: 0
+      relocate:
+        enabled: true
+        slot: 15
+        material: COMPASS
+        custom-model-data: 0
+      delete:
+        enabled: true
+        slot: 17
+        material: LAVA_BUCKET
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 22
+        material: OAK_DOOR
+        custom-model-data: 0
+  tpa:
+    size: 54
+    content-slots: 0-44
+    buttons:
+      previous:
+        enabled: true
+        slot: 45
+        material: ARROW
+        custom-model-data: 0
+      requests:
+        enabled: true
+        slot: 47
+        material: WRITABLE_BOOK
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 49
+        material: OAK_DOOR
+        custom-model-data: 0
+      toggle:
+        enabled: true
+        slot: 51
+        material: LEVER
+        custom-model-data: 0
+      next:
+        enabled: true
+        slot: 53
+        material: ARROW
+        custom-model-data: 0
+  tpa-requests:
+    size: 54
+    content-slots: 0-44
+    buttons:
+      previous:
+        enabled: true
+        slot: 45
+        material: ARROW
+        custom-model-data: 0
+      accept-all:
+        enabled: true
+        slot: 47
+        material: LIME_CONCRETE
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 49
+        material: OAK_DOOR
+        custom-model-data: 0
+      deny-all:
+        enabled: true
+        slot: 51
+        material: RED_CONCRETE
+        custom-model-data: 0
+      next:
+        enabled: true
+        slot: 53
+        material: ARROW
+        custom-model-data: 0
+  settings:
+    size: 27
+    buttons:
+      tpa-enabled:
+        enabled: true
+        slot: 11
+        material-on: LIME_DYE
+        material-off: GRAY_DYE
+        custom-model-data: 0
+      auto-deny:
+        enabled: true
+        slot: 13
+        material-on: LIME_DYE
+        material-off: GRAY_DYE
+        custom-model-data: 0
+      sounds:
+        enabled: true
+        slot: 15
+        material-on: NOTE_BLOCK
+        material-off: GRAY_DYE
+        custom-model-data: 0
+      back:
+        enabled: true
+        slot: 22
+        material: OAK_DOOR
+        custom-model-data: 0

@@ -1,0 +1,26 @@
+name: '&2Arzeus, Guardián de los Lindes'
+portrait: 'item:EMERALD'
+start: tienda
+nodes:
+  tienda:
+    text: 'Todo viajero merece un hogar. Elige cuánto terreno quieres proteger.'
+    answers:
+      - text: '&aInicio · Gratis · 9 × 9'
+        if: '!permission:nevora.inicio.canjeado'
+        actions: ['console: arzeuscanje %player%']
+        goto: end
+      - text: '&7Ya reclamaste Inicio'
+        if: 'permission:nevora.inicio.canjeado'
+        actions: ['message: &2[Arzeus] &fYa te entregué tu piedra, viajero. Solo puedo otorgar una gratis por persona.']
+        goto: end
+      - text: '&eRefugio · 350 monedas · 17 × 17'
+        actions: ['command: ps get refugio']
+        goto: end
+      - text: '&6Solar · 1,250 monedas · 33 × 33'
+        actions: ['command: ps get solar']
+        goto: end
+      - text: '&dDominio · 4,500 monedas · 65 × 65'
+        actions: ['command: ps get dominio']
+        goto: end
+      - text: '&7Cerrar'
+        goto: end

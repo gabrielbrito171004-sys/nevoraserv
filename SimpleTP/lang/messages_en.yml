@@ -1,0 +1,392 @@
+# ==========================================================================
+#  SimpleTP messages - English
+#  MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+#  - <prefix> is replaced with messages.prefix from config.yml
+#  - Set any chat message to "" to turn it off
+#  - A message can also be a list of lines
+#  - New keys are added automatically on upgrade; your edits are kept
+# ==========================================================================
+
+general:
+  usage: "<prefix> <red>Usage: <white><usage></white></red>"
+  player-only: "<prefix> <red>This command can only be run by a player.</red>"
+  reload: "<prefix> <green>Configuration reloaded.</green>"
+  reload-warnings: "<prefix> <yellow><count> config value(s) were invalid and use their defaults:</yellow>"
+  reload-warning-line: "<dark_gray> - <gray><warning>"
+  command-disabled: "<prefix> <red>/<command> is disabled on this server.</red>"
+  feature-disabled: "<prefix> <red>This feature is disabled on this server.</red>"
+  on-cooldown: "<prefix> <red>Please wait <white><seconds>s</white> before using /<command> again.</red>"
+  invalid-name: "<prefix> <red>'<white><name></white>' is not a valid name. Use letters, numbers, _ or - (max <max> characters).</red>"
+  database-error: "<prefix> <red>Something went wrong while saving. Please tell an admin.</red>"
+  version: "<prefix> <gray>SimpleTP <white><version></white> - storage: <white><database></white></gray>"
+  help:
+    - "<aqua><bold>SimpleTP</bold></aqua> <dark_gray>- commands"
+    - "<gray>/home, /sethome, /delhome, /homes <dark_gray>- your homes"
+    - "<gray>/tpa, /tpahere, /tpaccept, /tpdeny, /tpacancel <dark_gray>- teleport requests"
+    - "<gray>/warp, /warps <dark_gray>- server warps"
+    - "<gray>/spawn, /back, /rtp <dark_gray>- other teleports"
+    - "<gray>/tpmenu <dark_gray>- open the menu, <gray>/tpsettings <dark_gray>- your settings"
+    - "<gray>/simpletp reload | version <dark_gray>- admin"
+
+admin:
+  teleported-to: "<prefix> <green>Teleported to <white><target></white>.</green>"
+  teleported-to-you: "<prefix> <green>Teleported <white><target></white> to you.</green>"
+  teleported-other: "<prefix> <green>Teleported <white><player></white> to <white><target></white>.</green>"
+  teleported-coords: "<prefix> <green>Teleported <white><player></white> to <white><x>, <y>, <z></white>.</green>"
+  player-not-found: "<prefix> <red>Player not found: <white><name></white>.</red>"
+  no-permission: "<prefix> <red>You don't have permission to do that.</red>"
+
+teleport:
+  # Action bar during the warmup
+  countdown: "<yellow>Teleporting in <white><seconds></white>s... <gray>(don't move)"
+  warmup-start: "<prefix> <gray>Teleporting in <white><seconds>s</white>. Don't move!</gray>"
+  complete: "<prefix> <green>Teleported!</green>"
+  cancelled: "<prefix> <red>Teleport cancelled.</red>"
+  cancelled-move: "<prefix> <red>Teleport cancelled - you moved!</red>"
+  cancelled-damage: "<prefix> <red>Teleport cancelled - you took damage!</red>"
+  failed: "<prefix> <red>The teleport failed. Please try again.</red>"
+  unsafe: "<prefix> <red>The destination is not safe (lava, void or blocked) and no safe spot was found nearby.</red>"
+  destination-missing: "<prefix> <red>That destination is not available right now.</red>"
+  world-blocked-from: "<prefix> <red>You can't use that in <white><world></white>.</red>"
+  world-blocked-to: "<prefix> <red>Teleporting to <white><world></white> that way is not allowed.</red>"
+
+economy:
+  insufficient: "<prefix> <red>You need <white><cost></white> for this teleport.</red>"
+  charged: "<prefix> <gray><white><cost></white> was taken for this teleport.</gray>"
+
+tpa:
+  request-sent: "<prefix> <green>Teleport request sent to <white><target></white>. Expires in <white><timeout>s</white>.</green>"
+  request-received: "<prefix> <yellow><sender></yellow> <gray>wants to teleport to you.</gray> <green><click:run_command:'/tpaccept <sender>'><hover:show_text:'Click to accept'>[Accept]</hover></click></green> <red><click:run_command:'/tpdeny <sender>'><hover:show_text:'Click to deny'>[Deny]</hover></click></red>"
+  request-received-here: "<prefix> <yellow><sender></yellow> <gray>wants you to teleport to them.</gray> <green><click:run_command:'/tpaccept <sender>'><hover:show_text:'Click to accept'>[Accept]</hover></click></green> <red><click:run_command:'/tpdeny <sender>'><hover:show_text:'Click to deny'>[Deny]</hover></click></red>"
+  request-accepted: "<prefix> <green>You accepted <white><player></white>'s request.</green>"
+  request-accepted-notify: "<prefix> <green><player></green> <gray>accepted your teleport request.</gray>"
+  request-denied: "<prefix> <red>Teleport request denied.</red>"
+  request-denied-notify: "<prefix> <red><player></red> <gray>denied your teleport request.</gray>"
+  request-expired: "<prefix> <gray>Your teleport request to <white><target></white> has expired.</gray>"
+  request-expired-target: "<prefix> <gray>Teleport request from <white><sender></white> has expired.</gray>"
+  request-cancelled: "<prefix> <gray>Teleport request cancelled.</gray>"
+  request-cancelled-target: "<prefix> <gray><white><sender></white> cancelled their teleport request.</gray>"
+  teleported: "<prefix> <green>Teleported!</green>"
+  no-request: "<prefix> <red>You have no incoming teleport request.</red>"
+  no-request-from: "<prefix> <red>You have no teleport request from <white><player></white>.</red>"
+  no-outgoing: "<prefix> <red>You have no outgoing teleport request.</red>"
+  already-sent: "<prefix> <red>You already have an active request. Use /tpacancel first.</red>"
+  cannot-self: "<prefix> <red>You cannot send a teleport request to yourself.</red>"
+  sender-offline: "<prefix> <red>That player is no longer online.</red>"
+  destination-offline: "<prefix> <red>The other player went offline - teleport cancelled.</red>"
+  toggle-off: "<prefix> <red>TPA requests are now <bold>disabled</bold>. Players cannot send you requests.</red>"
+  toggle-on: "<prefix> <green>TPA requests are now <bold>enabled</bold>. Players can send you requests again.</green>"
+  target-blocked: "<prefix> <red><target> has disabled TPA requests.</red>"
+  auto-denied: "<prefix> <red><target> automatically denies teleport requests.</red>"
+  auto-denied-target: "<prefix> <gray>A teleport request from <white><sender></white> was automatically denied.</gray>"
+  tpaall-sent: "<prefix> <green>Sent a teleport-here request to <white><count></white> player(s).</green>"
+  tpaall-none: "<prefix> <red>Nobody could receive your request.</red>"
+
+home:
+  set: "<prefix> <green>Home <white><name></white> set!</green>"
+  moved: "<prefix> <green>Home <white><name></white> moved to your location.</green>"
+  relocated: "<prefix> <green>Home <white><name></white> moved to your location.</green>"
+  deleted: "<prefix> <red>Home <white><name></white> deleted.</red>"
+  renamed: "<prefix> <green>Home <white><name></white> renamed to <white><new></white>.</green>"
+  icon-changed: "<prefix> <green>Icon of <white><name></white> changed.</green>"
+  teleporting: "<prefix> <green>Teleporting to home <white><name></white>...</green>"
+  not-found: "<prefix> <red>Home <white><name></white> not found. Use /homes to see your homes.</red>"
+  already-exists: "<prefix> <red>A home named <white><name></white> already exists. Delete it first with /delhome.</red>"
+  max-reached: "<prefix> <red>You have reached your home limit (<white><max></white>). Delete a home first.</red>"
+  list-header: "<prefix> <gray>Your homes (<white><count>/<max></white>):</gray>"
+  list-entry: "  <aqua><click:run_command:'/home <name>'><hover:show_text:'Click to teleport'><name></hover></click></aqua> <dark_gray>-</dark_gray> <gray><world> <white><x>, <y>, <z></white></gray>"
+  list-empty: "<prefix> <gray>You have no homes. Use <white>/sethome <name></white> to create one.</gray>"
+  world-not-found: "<prefix> <red>The world this home is in (<white><world></white>) no longer exists.</red>"
+
+warp:
+  set: "<prefix> <green>Warp <white><name></white> created.</green>"
+  moved: "<prefix> <green>Warp <white><name></white> moved to your location.</green>"
+  updated: "<prefix> <green>Warp <white><name></white> updated.</green>"
+  deleted: "<prefix> <red>Warp <white><name></white> deleted.</red>"
+  teleporting: "<prefix> <green>Warping to <white><name></white>...</green>"
+  not-found: "<prefix> <red>Warp <white><name></white> not found.</red>"
+  world-not-found: "<prefix> <red>The world of warp <white><name></white> (<white><world></white>) is not loaded.</red>"
+  max-reached: "<prefix> <red>The server already has the maximum of <white><max></white> warps.</red>"
+  unknown-category: "<prefix> <red>Unknown category <white><category></white>. Available: <white><categories></white></red>"
+  invalid-icon: "<prefix> <red>'<white><value></white>' is not a valid item.</red>"
+  list-header: "<prefix> <gray>Warps (<white><count></white>):</gray>"
+  list-entry: "  <aqua><click:run_command:'/warp <name>'><hover:show_text:'Click to warp'><name></hover></click></aqua> <dark_gray>-</dark_gray> <gray><category></gray> <dark_gray><description></dark_gray>"
+  list-empty: "<prefix> <gray>There are no warps yet.</gray>"
+
+spawn:
+  set: "<prefix> <green>Spawn set at <white><world> <x>, <y>, <z></white>.</green>"
+  welcome: "<prefix> <aqua>Welcome to the server! You've been teleported to spawn.</aqua>"
+  respawned: "<prefix> <gray>You had no bed or respawn anchor set - teleported to server spawn.</gray>"
+  teleporting: "<prefix> <green>Teleporting to spawn...</green>"
+  not-set: "<prefix> <red>The spawn has not been set yet.</red>"
+
+back:
+  teleporting: "<prefix> <green>Returning to your previous location...</green>"
+  teleporting-death: "<prefix> <green>Returning to where you died...</green>"
+  no-location: "<prefix> <red>There is no location to go back to.</red>"
+  no-death-permission: "<prefix> <red>You can't return to your death location.</red>"
+
+rtp:
+  searching: "<prefix> <gray>Looking for a safe spot in <white><world></white>...</gray>"
+  success: "<prefix> <green>Teleported to <white><x>, <y>, <z></white>.</green>"
+  failed: "<prefix> <red>No safe location found. Please try again.</red>"
+  world-disabled: "<prefix> <red>Random teleport is not available in <white><world></white>.</red>"
+
+settings:
+  status: "<prefix> <gray>TPA requests: <white><tpa></white> | Auto-deny: <white><autodeny></white> | Sounds: <white><sounds></white></gray>"
+  changed: "<prefix> <gray><white><setting></white> is now <white><state></white>.</gray>"
+
+# --------------------------------------------------------------------------
+#  Menus. Each button has "name" and "lore". Layout is in config.yml (gui:).
+# --------------------------------------------------------------------------
+gui:
+  state-on: "<green>ON"
+  state-off: "<red>OFF"
+  input-timeout: "<prefix> <gray>No answer received - cancelled.</gray>"
+  input-cancelled: "<prefix> <gray>Cancelled.</gray>"
+  prompt-home-name: "<prefix> <yellow>Type a name for the new home in chat. <gray>(<white><cancel></white> to cancel, <seconds>s)"
+  prompt-rename: "<prefix> <yellow>Type the new name for <white><name></white> in chat. <gray>(<white><cancel></white> to cancel)"
+  prompt-warp-name: "<prefix> <yellow>Type a name for the new warp in chat. <gray>(<white><cancel></white> to cancel)"
+  prompt-description: "<prefix> <yellow>Type the description for <white><name></white> (or <white>none</white>). <gray>(<white><cancel></white> to cancel)"
+  prompt-permission: "<prefix> <yellow>Type the permission for <white><name></white> (or <white>none</white>). <gray>(<white><cancel></white> to cancel)"
+
+  main:
+    title: "<dark_aqua><bold>SimpleTP"
+    homes:
+      name: "<aqua><bold>Homes"
+      lore: ["<gray>You have <white><homes></white> home(s).", "", "<yellow>Click to open"]
+    warps:
+      name: "<light_purple><bold>Warps"
+      lore: ["<gray>Server locations.", "", "<yellow>Click to open"]
+    tpa:
+      name: "<green><bold>Teleport requests"
+      lore: ["<gray>Request to teleport to players.", "<gray>Incoming requests: <white><requests>", "", "<yellow>Click to open"]
+    settings:
+      name: "<gold><bold>Settings"
+      lore: ["<gray>TPA requests, auto-deny, sounds.", "", "<yellow>Click to open"]
+    spawn:
+      name: "<aqua>Spawn"
+      lore: ["<yellow>Click to teleport"]
+    rtp:
+      name: "<green>Random teleport"
+      lore: ["<gray>Go somewhere new.", "<yellow>Click to teleport"]
+    back:
+      name: "<gold>Back"
+      lore: ["<gray>Return to your previous location.", "<yellow>Click to teleport"]
+    close:
+      name: "<red>Close"
+      lore: []
+
+  homes:
+    title: "<dark_aqua>Your homes <dark_gray>(<page>/<pages>)"
+    home:
+      name: "<aqua><name>"
+      lore:
+        - "<gray>World: <white><world>"
+        - "<gray>Location: <white><x>, <y>, <z>"
+        - ""
+        - "<yellow>Left-click <gray>to teleport"
+        - "<yellow>Right-click <gray>to manage"
+    previous:
+      name: "<yellow>Previous page"
+      lore: []
+    next:
+      name: "<yellow>Next page"
+      lore: []
+    create:
+      name: "<green>New home here"
+      lore: ["<gray>Creates a home at your location.", "<gray>You'll type the name in chat."]
+    back:
+      name: "<gray>Back"
+      lore: []
+    info:
+      name: "<aqua>Your homes"
+      lore: ["<gray>Used: <white><count>/<max>"]
+
+  home-manage:
+    title: "<dark_aqua>Home: <name>"
+    teleport:
+      name: "<green>Teleport"
+      lore: ["<gray><world> <white><x>, <y>, <z>"]
+    rename:
+      name: "<yellow>Rename"
+      lore: ["<gray>Type the new name in chat."]
+    icon:
+      name: "<aqua>Change icon"
+      lore: ["<gray>Pick an item for this home."]
+    relocate:
+      name: "<gold>Move here"
+      lore: ["<gray>Moves this home to where", "<gray>you are standing now."]
+    delete:
+      name: "<red>Delete"
+      lore: ["<gray>You'll be asked to confirm."]
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  icon-select:
+    title: "<dark_aqua>Choose an icon <dark_gray>(<page>/<pages>)"
+    icon:
+      name: "<aqua><material>"
+      lore: ["<yellow>Click to choose"]
+    hand-empty: "<prefix> <red>Hold an item in your main hand first.</red>"
+    previous:
+      name: "<yellow>Previous page"
+      lore: []
+    next:
+      name: "<yellow>Next page"
+      lore: []
+    hand:
+      name: "<green>Use item in hand"
+      lore: ["<gray>Uses the item you are holding."]
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  confirm:
+    title: "<dark_red>Are you sure?"
+    delete-home: "<red>Delete home <white><name></white>?"
+    delete-warp: "<red>Delete warp <white><name></white>?"
+    info:
+      lore: ["<gray>This cannot be undone."]
+    confirm:
+      name: "<green><bold>Yes, delete"
+      lore: []
+    cancel:
+      name: "<red><bold>Cancel"
+      lore: []
+
+  warp-categories:
+    title: "<dark_purple>Warps"
+    category:
+      lore: ["", "<gray>Warps: <white><count>", "<yellow>Click to open"]
+    all:
+      name: "<light_purple>All warps"
+      lore: ["<gray>Warps: <white><count>"]
+    back:
+      name: "<gray>Back"
+      lore: []
+    close:
+      name: "<red>Close"
+      lore: []
+
+  warps:
+    title: "<dark_purple>Warps: <category> <dark_gray>(<page>/<pages>)"
+    all-categories: "all"
+    warp:
+      name: "<light_purple><name>"
+      lore:
+        - "<gray><description>"
+        - "<gray>Category: <white><category>"
+        - "<gray>World: <white><world>"
+        - ""
+        - "<yellow>Click to teleport"
+      admin-lore:
+        - "<gold>Right-click to edit"
+    previous:
+      name: "<yellow>Previous page"
+      lore: []
+    next:
+      name: "<yellow>Next page"
+      lore: []
+    create:
+      name: "<green>New warp here"
+      lore: ["<gray>Creates a warp at your location."]
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  warp-edit:
+    title: "<dark_purple>Edit warp: <name>"
+    teleport:
+      name: "<green>Teleport"
+      lore: ["<gray><world> <white><x>, <y>, <z>"]
+    icon:
+      name: "<aqua>Change icon"
+      lore: []
+    category:
+      name: "<light_purple>Category: <white><category>"
+      lore: ["<yellow>Left-click <gray>next", "<yellow>Right-click <gray>previous"]
+    description:
+      name: "<yellow>Description"
+      lore: ["<gray><description>", "", "<yellow>Click to change"]
+    permission:
+      name: "<gold>Permission: <white><permission>"
+      lore: ["<gray>Players need this node to see/use the warp.", "<yellow>Click to change"]
+    relocate:
+      name: "<gold>Move here"
+      lore: ["<gray>Moves the warp to your location."]
+    delete:
+      name: "<red>Delete"
+      lore: ["<gray>You'll be asked to confirm."]
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  tpa:
+    title: "<dark_green>Teleport requests <dark_gray>(<page>/<pages>)"
+    status-open: "<green>accepts requests"
+    status-closed: "<red>not accepting requests"
+    player:
+      name: "<green><player>"
+      lore: ["<gray>Status: <status>", ""]
+      lore-tpa: ["<yellow>Left-click <gray>teleport to them"]
+      lore-tpahere: ["<yellow>Right-click <gray>ask them to come to you"]
+    previous:
+      name: "<yellow>Previous page"
+      lore: []
+    next:
+      name: "<yellow>Next page"
+      lore: []
+    requests:
+      name: "<aqua>Incoming requests: <white><requests>"
+      lore: ["<yellow>Click to view"]
+    toggle:
+      name: "<gold>Receive requests: <state>"
+      lore: ["<yellow>Click to toggle"]
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  tpa-requests:
+    title: "<dark_green>Incoming requests"
+    type-tpa: "wants to teleport to you"
+    type-tpahere: "wants you to come to them"
+    request:
+      name: "<green><player>"
+      lore:
+        - "<gray><type>"
+        - "<gray>Expires in <white><seconds>s"
+        - ""
+        - "<green>Left-click <gray>to accept"
+        - "<red>Right-click <gray>to deny"
+    previous:
+      name: "<yellow>Previous page"
+      lore: []
+    next:
+      name: "<yellow>Next page"
+      lore: []
+    accept-all:
+      name: "<green><bold>Accept all"
+      lore: ["<gray>Accepts all requests to come to you", "<gray>and the newest 'come to me' request."]
+    deny-all:
+      name: "<red><bold>Deny all"
+      lore: []
+    back:
+      name: "<gray>Back"
+      lore: []
+
+  settings:
+    title: "<gold>Your teleport settings"
+    tpa-enabled:
+      name: "<green>Receive TPA requests: <state>"
+      lore: ["<gray>When off, players can't send", "<gray>you teleport requests.", "", "<yellow>Click to toggle"]
+    auto-deny:
+      name: "<red>Auto-deny requests: <state>"
+      lore: ["<gray>Requests are denied automatically", "<gray>and the sender is told.", "", "<yellow>Click to toggle"]
+    sounds:
+      name: "<aqua>Sounds: <state>"
+      lore: ["<gray>SimpleTP sounds for you.", "", "<yellow>Click to toggle"]
+    back:
+      name: "<gray>Back"
+      lore: []

@@ -1,0 +1,52 @@
+language: es
+mode: dialog
+format: legacy
+menu-command: dm open {menu} {player}
+screen:
+  text-width: 260
+  button-width: 220
+  columns: 1
+  close-with-esc: true
+  exit-button: false
+  nav-width: 64
+  locked-color: '&8'
+  locked-sound: block.note_block.bass 0.6 0.8
+  layout:
+    button-format: '&8[ {text}&8 ]'
+    locked-format: '&8[ {text}&8 ]'
+    gap: 2
+    row-width: full
+    buttons: auto
+    look: filled
+    style: liso
+    border: doble
+    force: true
+    force-colors: true
+    force-border: false
+    border-colors:
+      default: '#FFFFFF'
+      mision: '#F2B21E'
+      principal: '#4CD964'
+      secundaria: '#4F8BFF'
+      acertijo: '#B36BFF'
+      aceptar: '#4CD964'
+      premio: '#FFD23F'
+      cuento: '#7FD6FF'
+      probabilidad: '#FF9F43'
+      volver: '#C6E86B'
+      salir: '#E04B4B'
+      locked: '#5A5A5A'
+left-click: false
+cooldown-ms: 700
+max-distance: 8.0
+talk-sound: entity.villager.ambient 0.6 1.1
+affinity:
+  min: 0
+  max: 100
+  cooldown-minutes: 30
+  max-per-talk: 3
+icons:
+  mode: auto
+resource-pack:
+  install: auto
+  merged-by-hand: false

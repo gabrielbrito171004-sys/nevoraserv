@@ -1,0 +1,23 @@
+NevoraGuardianCaido:
+  Type: HUSK
+  Display: '&cErrante de la Noche'
+  Health: 54
+  Damage: 6
+  Options:
+    Despawn: false
+    PreventOtherDrops: true
+    PreventSunburn: true
+    PreventItemPickup: true
+    MovementSpeed: 0.27
+NevoraVigiaCaido:
+  Type: SKELETON
+  Display: '&5Vigía de la Noche'
+  Health: 44
+  Damage: 5
+  Equipment:
+    - BOW HAND
+  Options:
+    Despawn: false
+    PreventOtherDrops: true
+    PreventSunburn: true
+    PreventItemPickup: true

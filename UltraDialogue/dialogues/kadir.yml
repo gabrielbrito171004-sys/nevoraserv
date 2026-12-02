@@ -1,0 +1,209 @@
+name: '&6&lKadir'
+npcs:
+- kadir
+portrait: npc | item:COMPASS
+sound: entity.wandering_trader.ambient 0.6 0.9
+affinity:
+  min: 0
+  max: 100
+  cooldown-minutes: 30
+  max-per-talk: 3
+start:
+- if: affinity >= 50
+  node: close_friend
+- if: affinity >= 25
+  node: friend
+- if: affinity >= 10
+  node: acquaintance
+- node: stranger
+nodes:
+  stranger:
+    variants:
+    - '&7&o*te mira de reojo* &f¿Sí? ¿Qué se te ofrece?'
+    - No suelo hablar con desconocidos. Sé breve.
+    - '&7&o*sigue puliendo su brújula sin levantar la vista*'
+    - Si vienes a venderme algo, no me interesa.
+    show: 2
+    answers:
+    - text: '&7Hola. ¿Quién eres?'
+      actions:
+      - 'affinity: +2'
+      goto: who
+    - text: '&7¿De dónde vienes?'
+      actions:
+      - 'affinity: +1'
+      goto: origin
+    - text: '&7Bonita brújula.'
+      actions:
+      - 'affinity: +1'
+      goto: compass
+    - text: '&8Quítate de mi camino, viejo.'
+      actions:
+      - 'affinity: -3'
+      goto: offended
+    - text: '&8Adiós.'
+      always: true
+      goto: end
+  who:
+    text:
+    - Kadir. Cartógrafo, viajero… lo que haga falta para seguir andando.
+    - He dibujado más desiertos de los que has visto.
+    answers:
+    - text: '&7Mucho gusto, Kadir.'
+      actions:
+      - 'affinity: +1'
+      goto: end
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  origin:
+    text: Del sur. Allí la arena se traga los caminos y el sol no tiene piedad.
+    answers:
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+    - text: '&8Adiós.'
+      goto: end
+  compass:
+    text: '&7&o*guarda la brújula* &fNo apunta al norte. Apunta a lo que busco. No es asunto tuyo.'
+    answers:
+    - text: '&7Perdón, no quise entrometerme.'
+      actions:
+      - 'affinity: +1'
+      goto: end
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  offended:
+    text: '&7&o*frunce el ceño* &fLos buenos modales no cuestan nada.'
+  acquaintance:
+    variants:
+    - Ah, tú otra vez, &e%player%&f.
+    - '&e%player%&f. Pensé que ya te habías ido de la región.'
+    - '&7&o*asiente* &fBuen día para caminar, ¿no?'
+    - Vienes seguido. Ya me voy acostumbrando a tu cara.
+    show: 3
+    answers:
+    - text: '&7¿Qué hay en el desierto?'
+      actions:
+      - 'affinity: +2'
+      goto: desert
+    - text: '&7¿Algún consejo para sobrevivir?'
+      actions:
+      - 'affinity: +2'
+      goto: advice
+    - text: '&7¿Qué estás buscando con esa brújula?'
+      actions:
+      - 'affinity: +1'
+      goto: compass2
+    - text: '&8Qué aburrido eres, Kadir.'
+      actions:
+      - 'affinity: -3'
+      goto: offended
+    - text: '&8Nos vemos.'
+      always: true
+      goto: end
+  desert:
+    text:
+    - Arena, sed… y cosas peores. Allá hay un faraón que nunca terminó de morir.
+    - Si ves que la arena se mueve sola, corre.
+    answers:
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  advice:
+    variants:
+    - Nunca cruces el Nether sin comida de sobra. Nunca.
+    - Si aparece un jefe cerca, lleva compañía.
+    - Duerme cuando puedas. Hay noches en que la luna no está de tu lado.
+    answers:
+    - text: '&7Lo tendré en cuenta.'
+      actions:
+      - 'affinity: +1'
+      goto: end
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  compass2:
+    text: '&7&o*duda un instante* &fAlgún día te lo contaré. Hoy no.'
+    answers:
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  friend:
+    variants:
+    - ¡&e%player%&f! Justo estaba pensando en ti. Siéntate.
+    - Qué gusto verte, &e%player%&f. ¿Qué te trae por aquí?
+    - '&7&o*sonríe* &fSabía que volverías.'
+    show: 2
+    answers:
+    - text: '&6¿Me contarás lo del templo?'
+      if: affinity >= 25
+      actions:
+      - 'affinity: +2'
+      goto: temple
+    - text: '&7¿Por qué viajas solo?'
+      actions:
+      - 'affinity: +2'
+      goto: alone
+    - text: '&7¿Algún consejo?'
+      actions:
+      - 'affinity: +1'
+      goto: advice
+    - text: '&8Ya me cansé de tus historias.'
+      actions:
+      - 'affinity: -5'
+      goto: offended
+    - text: '&8Hasta pronto, Kadir.'
+      always: true
+      goto: end
+  temple:
+    text:
+    - Bajo la arena, al sur, hay un templo que no está en ningún mapa. Ni siquiera en el mío.
+    - Entré una vez. Salí con esta brújula… y sin mi hermano.
+    answers:
+    - text: '&7Lo siento mucho.'
+      actions:
+      - 'affinity: +2'
+      goto: end
+    - text: '&7« Seguir hablando'
+      actions:
+      - 'dialogue: kadir'
+  alone:
+    text: Antes no viajaba solo. Los caminos largos se llevan a la gente, &e%player%&f. Cuida a los tuyos.
+    answers:
+    - text: '&7Ahora cuentas conmigo.'
+      actions:
+      - 'affinity: +3'
+      goto: end
+  close_friend:
+    variants:
+    - '&e%player%&f, eres de las pocas personas en las que confío.'
+    - '&7&o*te abraza* &f¡Por fin! Tengo algo que contarte.'
+    answers:
+    - text: '&6La brújula… ¿qué busca en realidad?'
+      goto: secret
+    - text: '&dKadir, ¿tienes algo para mí?'
+      if: '!flag:kadir_gift'
+      goto: gift
+    - text: '&8Hasta la próxima, hermano.'
+      always: true
+      goto: end
+  secret:
+    text:
+    - '&7&o*baja la voz* &fBusca a mi hermano. Su cuerpo quedó atrás… ahora busco su alma.'
+    - Si encuentras un alma que no pertenezca a ningún jefe, tráemela. Que no se entere nadie más.
+    answers:
+    - text: '&7Te lo prometo.'
+      actions:
+      - 'flag: kadir_secret'
+      goto: end
+  gift:
+    text: Ten. Me ha acompañado en cada viaje. Ahora te toca cuidarlo.
+    on-show:
+    - 'flag: kadir_gift'
+    - 'console: give %player% minecraft:recovery_compass 1'
+    - 'sound: entity.player.levelup 0.8 1.2'
+    answers:
+    - text: '&7Gracias, Kadir. Lo cuidaré.'
+      goto: end
